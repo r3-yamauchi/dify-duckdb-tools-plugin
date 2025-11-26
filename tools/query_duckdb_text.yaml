@@ -1,0 +1,88 @@
+identity:
+  name: query_duckdb_text
+  author: r3-yamauchi
+  label:
+    en_US: "DuckDB Query (Text)"
+    ja_JP: "DuckDB クエリ（テキスト）"
+description:
+  human:
+    en_US: "Run a SELECT against CSV or JSON content provided as a text string."
+    ja_JP: "テキストで渡された CSV / JSON 文字列を読み込み、DuckDB で SELECT文 を実行します。"
+  llm: "Load CSV/JSON text into DuckDB and run a SELECT (or WITH ... SELECT). Non-SELECT statements are rejected."
+parameters:
+  - name: text_content
+    type: string
+    required: true
+    label:
+      en_US: "Text content"
+      ja_JP: "テキストコンテンツ"
+    human_description:
+      en_US: "CSV or JSON text content to query. Format is automatically detected."
+      ja_JP: "クエリする CSV または JSON"
+    form: form
+
+  - name: sql
+    type: string
+    required: true
+    label:
+      en_US: "SELECT query"
+      ja_JP: "SELECT クエリ"
+    human_description:
+      en_US: "SELECT (or WITH ... SELECT) statement to run against the loaded table."
+      ja_JP: "読み込んだテーブルに対して実行する SELECT（または WITH ... SELECT）文"
+    form: form
+
+  - name: parameters
+    type: object
+    required: false
+    label:
+      en_US: "Query parameters"
+      ja_JP: "クエリパラメータ"
+    human_description:
+      en_US: "JSON object bound as named parameters in the SQL."
+      ja_JP: "SQL 内の名前付きパラメータに値として渡す JSON"
+    form: form
+
+  - name: quoting
+    type: select
+    required: false
+    default: QUOTE_MINIMAL
+    label:
+      en_US: "CSV quoting"
+      ja_JP: "CSV クオート方式"
+    human_description:
+      en_US: "How to quote CSV output. Default is QUOTE_MINIMAL."
+      ja_JP: "CSV 出力のクオート方式。既定は 最小限"
+    options:
+      - label:
+          en_US: "QUOTE_MINIMAL"
+          ja_JP: "最小限"
+        value: QUOTE_MINIMAL
+      - label:
+          en_US: "QUOTE_ALL"
+          ja_JP: "全て"
+        value: QUOTE_ALL
+      - label:
+          en_US: "QUOTE_NONNUMERIC"
+          ja_JP: "数値でないもの"
+        value: QUOTE_NONNUMERIC
+      - label:
+          en_US: "QUOTE_NONE"
+          ja_JP: "なし"
+        value: QUOTE_NONE
+    form: form
+
+  - name: timeout_ms
+    type: number
+    required: false
+    label:
+      en_US: "Timeout (ms)"
+      ja_JP: "タイムアウト (ms)"
+    human_description:
+      en_US: "Optional query timeout in milliseconds."
+      ja_JP: "クエリのタイムアウト（ミリ秒）"
+    form: form
+
+extra:
+  python:
+    source: tools/query_duckdb_text.py

@@ -1,0 +1,20 @@
+identity:
+  author: r3-yamauchi
+  name: duckdb_tools
+  label:
+    en_US: DuckDB Query Tools
+    ja_JP: DuckDB クエリ
+  description:
+    en_US: Run SELECT queries against upstream files, S3 objects, or CSV/JSON text via DuckDB.
+    ja_JP: "DuckDB を用いて ファイルや S3 オブジェクト, CSV/JSON テキストに対して SELECT文 を実行します。"
+  icon: icon.svg
+  tags:
+    - utilities
+    - productivity
+tools:
+  - tools/query_duckdb_file.yaml
+  - tools/query_duckdb_s3.yaml
+  - tools/query_duckdb_text.yaml
+extra:
+  python:
+    source: provider/duckdb_tools.py

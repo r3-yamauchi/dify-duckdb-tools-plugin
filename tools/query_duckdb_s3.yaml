@@ -1,0 +1,143 @@
+identity:
+  name: query_duckdb_s3
+  author: r3-yamauchi
+  label:
+    en_US: "DuckDB Query (S3)"
+    ja_JP: "DuckDB クエリ（S3）"
+description:
+  human:
+    en_US: "Fetch a CSV/Parquet/JSON file from S3, load it into DuckDB, and run a SELECT."
+    ja_JP: "S3 の CSV/Parquet/JSON を取得して DuckDB に読み込み、SELECT文 を実行します。"
+  llm: "Load an S3 object into DuckDB as a table and run a SELECT query. Only SELECT/CTE statements are allowed."
+parameters:
+  - name: s3_uri
+    type: string
+    required: true
+    label:
+      en_US: "S3 URI"
+      ja_JP: "S3 URI"
+    human_description:
+      en_US: "s3://bucket/key of the CSV/Parquet/JSON object to load."
+      ja_JP: "読み込む CSV/Parquet/JSON の s3://bucket/key"
+    form: form
+
+  - name: format
+    type: string
+    required: false
+    label:
+      en_US: "File format"
+      ja_JP: "ファイル形式"
+    human_description:
+      en_US: "Specify csv/parquet/json. If omitted, it is detected from the extension."
+      ja_JP: "csv/parquet/json を指定。省略時は拡張子から自動判定"
+    form: form
+
+  - name: sql
+    type: string
+    required: true
+    label:
+      en_US: "SELECT query"
+      ja_JP: "SELECT クエリ"
+    human_description:
+      en_US: "SELECT (or WITH ... SELECT) statement to run against the loaded table."
+      ja_JP: "読み込んだテーブルに対して実行する SELECT（または WITH ... SELECT）文"
+    form: form
+
+  - name: parameters
+    type: object
+    required: false
+    label:
+      en_US: "Query parameters"
+      ja_JP: "クエリパラメータ"
+    human_description:
+      en_US: "JSON object bound as named parameters in the SQL."
+      ja_JP: "SQL 内の名前付きパラメータに値として渡す JSON"
+    form: form
+
+  - name: quoting
+    type: select
+    required: false
+    default: QUOTE_MINIMAL
+    label:
+      en_US: "CSV quoting"
+      ja_JP: "CSV クオート方式"
+    human_description:
+      en_US: "How to quote CSV output. Default is QUOTE_MINIMAL."
+      ja_JP: "CSV 出力のクオート方式。既定は 最小限"
+    options:
+      - label:
+          en_US: "QUOTE_MINIMAL"
+          ja_JP: "最小限"
+        value: QUOTE_MINIMAL
+      - label:
+          en_US: "QUOTE_ALL"
+          ja_JP: "全て"
+        value: QUOTE_ALL
+      - label:
+          en_US: "QUOTE_NONNUMERIC"
+          ja_JP: "数値でないもの"
+        value: QUOTE_NONNUMERIC
+      - label:
+          en_US: "QUOTE_NONE"
+          ja_JP: "なし"
+        value: QUOTE_NONE
+    form: form
+
+  - name: timeout_ms
+    type: number
+    required: false
+    label:
+      en_US: "Timeout (ms)"
+      ja_JP: "タイムアウト (ms)"
+    human_description:
+      en_US: "Optional query timeout in milliseconds."
+      ja_JP: "クエリのタイムアウト（ミリ秒）"
+    form: form
+
+  - name: aws_access_key_id
+    type: string
+    required: true
+    label:
+      en_US: "AWS Access Key ID"
+      ja_JP: "AWS アクセスキー ID"
+    human_description:
+      en_US: "AWS Access Key ID"
+      ja_JP: "AWS アクセスキー ID"
+    form: form
+
+  - name: aws_secret_access_key
+    type: string
+    required: true
+    label:
+      en_US: "AWS Secret Access Key"
+      ja_JP: "AWS シークレットアクセスキー"
+    human_description:
+      en_US: "AWS Secret Access Key"
+      ja_JP: "AWS シークレットアクセスキー"
+    form: form
+
+  - name: aws_region
+    type: string
+    required: false
+    label:
+      en_US: "AWS Region"
+      ja_JP: "AWS リージョン"
+    human_description:
+      en_US: "Region to use for this call (leave empty to use SDK default)."
+      ja_JP: "AWS リージョン"
+    form: form
+
+  - name: endpoint_url
+    type: string
+    required: false
+    label:
+      en_US: "S3-compatible endpoint URL"
+      ja_JP: "S3 互換エンドポイント URL"
+    human_description:
+      en_US: "Set when using S3-compatible services such as Cloudflare R2 (e.g., https://<account>.r2.cloudflarestorage.com)."
+      ja_JP: "Cloudflare R2 など S3 互換サービスを使う場合に指定します（例: https://<account>.r2.cloudflarestorage.com）"
+    form: form
+
+extra:
+  python:
+    source: tools/query_duckdb_s3.py

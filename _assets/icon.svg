@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Query data">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d6efd"/>
+      <stop offset="100%" stop-color="#0aa2c0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="url(#bg)"/>
+  <rect x="14" y="16" width="28" height="20" rx="2" fill="#ffffff" opacity="0.9"/>
+  <line x1="14" y1="22" x2="42" y2="22" stroke="#0d6efd" stroke-width="2" opacity="0.7"/>
+  <line x1="14" y1="28" x2="42" y2="28" stroke="#0d6efd" stroke-width="2" opacity="0.7"/>
+  <line x1="14" y1="34" x2="42" y2="34" stroke="#0d6efd" stroke-width="2" opacity="0.7"/>
+  <circle cx="42" cy="40" r="11" fill="#fff" opacity="0.95"/>
+  <circle cx="42" cy="40" r="7" fill="none" stroke="#0d6efd" stroke-width="3"/>
+  <line x1="49" y1="47" x2="56" y2="54" stroke="#0d6efd" stroke-width="3" stroke-linecap="round"/>
+</svg>
